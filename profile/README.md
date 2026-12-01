@@ -12,12 +12,12 @@ partner network, all run by on-chain contracts whose source code is public and v
 
 | Repository | What it is |
 |---|---|
-| [vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts) | Solidity contracts, deployment tasks and the full mainnet deployment record (`deployments/bsc.json`, `.openzeppelin/bsc.json`) |
+| [vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts) | The production Solidity contracts with their test suite (no deployment scripts), the mainnet deployment record (`deployments/bsc.json`), storage layouts and the upgrade manifest (`.openzeppelin/bsc.json`), and the audit pack (`docs/AUDIT.md`) |
 
 ## Contracts on BNB Smart Chain (chain id 56)
 
-All contracts and every current proxy implementation are verified on BscScan, and the verified source matches
-`contracts/` in [vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts).
+All contracts and every current proxy implementation are verified on BscScan, and `contracts/` in
+[vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts) compiles to the code that runs on-chain.
 
 | Contract | Address |
 |---|---|
@@ -46,4 +46,4 @@ All contracts and every current proxy implementation are verified on BscScan, an
 
 ## Security
 
-Found a vulnerability? Please report it privately to **support@vexaro.finance** and do not open a public issue.
+Found a vulnerability? Please report it privately to **admin@vexaro.finance** and do not open a public issue.
