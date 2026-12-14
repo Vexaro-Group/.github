@@ -1,6 +1,6 @@
 # Vexaro
 
-**Vexaro** is a VEX token staking platform on **BNB Smart Chain**: token sale rounds, staking pools, licenses and a
+**Vexaro** is a VEX token platform on **BNB Smart Chain**: priced token sale rounds, staking pools, licenses and a
 partner network, all run by on-chain contracts whose source code is public and verified on BscScan.
 
 [Website](https://www.vexaro.finance) · [Contracts](https://github.com/Vexaro-Group/vexaro-contracts) ·
@@ -12,7 +12,7 @@ partner network, all run by on-chain contracts whose source code is public and v
 
 | Repository | What it is |
 |---|---|
-| [vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts) | The production Solidity contracts with their test suite (no deployment scripts), the mainnet deployment record (`deployments/bsc.json`), storage layouts and the upgrade manifest (`.openzeppelin/bsc.json`), and the audit pack (`docs/AUDIT.md`) |
+| [vexaro-contracts](https://github.com/Vexaro-Group/vexaro-contracts) | The production Solidity contracts with their test suite (no deployment scripts), the mainnet deployment record (`deployments/bsc.json`), storage layouts, the upgrade manifest (`.openzeppelin/bsc.json`) and technical notes (`docs/`) |
 
 ## Contracts on BNB Smart Chain (chain id 56)
 
@@ -32,16 +32,22 @@ All contracts and every current proxy implementation are verified on BscScan, an
 | Treasury | [`0x9Ad9728931De68a439bf4a3E55B72a59436dFaF8`](https://bscscan.com/address/0x9Ad9728931De68a439bf4a3E55B72a59436dFaF8#code) |
 | PriceFeed | [`0x92aEb630248881aAE2eD02381457735af3c79C10`](https://bscscan.com/address/0x92aEb630248881aAE2eD02381457735af3c79C10#code) |
 
+Five linked libraries (`StakingMath`, `StakingValue`, `NetworkFreeze`, `NetworkBonus`, `RightsMath`) and the
+TimelockController are listed in `deployments/bsc.json`. All contracts except the VEX token, License and the
+TimelockController are UUPS proxies.
+
 ## Governance
 
-- **No single key controls the contracts.** The deployer renounced its admin roles on every contract after the
-  hand-over; the transaction hashes are in `deployments/bsc.json`.
-- **Admin changes are time-locked.** The admin role of every contract is held by a
+- **No single key controls the contracts.** The deployer renounced its admin role on the ten platform contracts after
+  the hand-over; the transaction hashes are in `deployments/bsc.json`.
+- **Admin changes are time-locked.** The admin and upgrade roles of the platform contracts are held by a
   [TimelockController](https://bscscan.com/address/0xFA36924c08C87D825F887aD24bE972dE591FeD69#code) with a
   **24-hour delay**, so every upgrade or parameter change is public on-chain a day before it takes effect.
 - **Multisig.** Only the [Safe](https://app.safe.global/home?safe=bnb:0x0c9840c7714DF9A0D97080701c834e90b8D29170)
   `0x0c9840c7714DF9A0D97080701c834e90b8D29170` (2 of 3 signatures) can propose and execute through the timelock. It
-  also runs day-to-day operations, such as funding sale rounds and the rewards vault, which are not time-locked.
+  also runs day-to-day operations, such as funding sale rounds and the rewards vault, which are not time-locked. A
+  separate guardian key can only take protective actions: pause, freeze an account, block its sell-back, put its airdrop
+  stakes on hold, reject a grant or lower a limit. It cannot unpause, raise a limit or move funds.
 - **Token fee cap.** The VEX transfer fee can never exceed 1 %: `MAX_FEE_BPS = 100` is a constant in the token.
 
 ## Security
